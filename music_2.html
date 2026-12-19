@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music – Liam Riley</title>
+  <meta name="description" content="Beats and music production by Liam Riley: Hip-Hop, EDM and atmospheric music.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+/* ==========================================================
+   Liam Riley portfolio — main stylesheet
+   Fonts (loaded via <link> in every page's <head>):
+   Lato 400/700/900 (+italic 900) and Space Mono 400/700
+   ========================================================== */
+
+:root {
+  --black: #0a0a0a;
+  --white: #f5f5f2;
+  --grey: #8d8d8d;
+  --line: #2a2a2a;
+  --red: #ff2d3d;
+  --purple: #9b4dff;
+  --pink: #ff4fa3;
+  --accent: var(--pink);
+
+  --font-display: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  --content-width: 1200px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --space: clamp(2rem, 6vw, 5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--black);
+  padding: 0.6rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- layout ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-width) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+main { flex: 1; padding-block: var(--space); }
+
+.section + .section { margin-top: var(--space); }
+
+/* ---------- header / nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.logo-link { display: inline-block; line-height: 0; }
+.site-logo {
+  width: clamp(90px, 12vw, 150px);
+  transition: transform 0.3s ease;
+}
+.logo-link:hover .site-logo { transform: rotate(-4deg) scale(1.05); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--white);
+  color: var(--white);
+  font: 700 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  position: relative;
+  font: 700 0.85rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-block: 0.5rem;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- typography ---------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2.75rem, 11vw, 8rem); }
+h2 { font-size: clamp(1.75rem, 5vw, 3.5rem); }
+h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
+
+p { margin: 0 0 1.2em; max-width: 65ch; }
+
+.eyebrow {
+  display: block;
+  font: 700 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+
+.accent-red { color: var(--red); }
+.accent-purple { color: var(--purple); }
+.accent-pink { color: var(--pink); }
+
+/* ---------- buttons ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+.btn {
+  display: inline-block;
+  font: 700 0.85rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 1.6rem;
+  border: 2px solid var(--white);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--black);
+  transform: translateY(-3px);
+}
+
+.btn--solid { background: var(--white); color: var(--black); }
+
+/* ---------- hero (home) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: var(--space);
+}
+
+.hero__tagline {
+  font: 700 clamp(0.9rem, 2vw, 1.1rem)/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero__art img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  transition: transform 0.6s ease;
+}
+.hero__art:hover img { transform: rotate(3deg) scale(1.03); }
+
+.hero h1 span { display: block; }
+.hero h1 span:last-child { color: transparent; -webkit-text-stroke: 2px var(--white); }
+
+/* ---------- image grids ---------- */
+.grid {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.grid--covers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+
+.tile {
+  margin: 0;
+  overflow: hidden;
+  background: #151515;
+  border: 1px solid var(--line);
+}
+
+.tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.4s ease, transform 0.6s ease;
+}
+
+.grid--covers .tile img { aspect-ratio: 1 / 1; }
+
+.tile:hover img,
+.tile:focus-within img {
+  filter: grayscale(0);
+  transform: scale(1.05);
+}
+
+.tile--feature { margin-top: var(--space); }
+.tile--feature img { aspect-ratio: auto; max-height: 80vh; object-fit: contain; }
+
+/* ---------- about ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space);
+  align-items: start;
+}
+
+.skills {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skills li {
+  font: 700 0.85rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--white);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.skills li:hover { background: var(--purple); border-color: var(--purple); }
+
+.callout {
+  border-top: 2px solid var(--accent);
+  padding-top: 1.5rem;
+}
+
+/* ---------- music ---------- */
+.player {
+  margin-top: var(--space);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: #111;
+}
+.player label {
+  display: block;
+  font: 700 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+.player audio { width: 100%; }
+
+/* ---------- contact ---------- */
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space);
+  border-top: 1px solid var(--line);
+}
+
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-list span {
+  font: 700 0.8rem/1.6 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.contact-list a {
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  font-weight: 900;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+.contact-list a:hover { color: var(--accent); }
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  font: 400 0.8rem/1.6 var(--font-mono);
+  color: var(--grey);
+}
+.site-footer p { margin: 0; max-width: none; }
+
+/* ---------- reveal on scroll (only when JS is running) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- laptop ---------- */
+@media (max-width: 1439px) {
+  :root { --content-width: 1040px; }
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1023px) {
+  .hero, .split { grid-template-columns: 1fr; }
+  .hero__art { order: -1; max-width: 420px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 767px) {
+  .nav-toggle { display: block; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--black);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem var(--gutter) 1.5rem;
+  }
+  .site-nav.is-open { display: block; }
+  .site-nav ul { flex-direction: column; gap: 0; }
+  .site-nav a { display: block; font-size: 1.1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .site-nav a::after { display: none; }
+  .site-nav a[aria-current="page"] { color: var(--accent); }
+
+  .btn { flex: 1 1 100%; text-align: center; }
+  .grid--covers { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
+</style>
+  
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="index.html" aria-label="Liam Riley – home">
+        <img class="site-logo" src="images/liamlogo.svg" alt="Liam Riley logo" width="150">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="music.html" aria-current="page">Music</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="section reveal">
+        <span class="eyebrow">Music</span>
+        <h1>Listen</h1>
+      </section>
+
+      <section class="section" aria-label="Cover art">
+        <div class="grid grid--covers">
+          <figure class="tile reveal">
+            <img src="images/artworks-J7RdhsZ56F5OhOXb-1qoW1w-t500x500.jpg" alt="Release artwork 1" width="500" height="500" loading="lazy">
+          </figure>
+          <figure class="tile reveal">
+            <img src="images/artworks-PQwciBx48tR4Cymw-iRFOdw-t500x500.jpg" alt="Release artwork 2" width="500" height="500" loading="lazy">
+          </figure>
+          <figure class="tile reveal">
+            <img src="images/artworks-ZnJaWwP8IkzWT6yi-WvyYwQ-t500x500.jpg" alt="Release artwork 3" width="500" height="500" loading="lazy">
+          </figure>
+          <figure class="tile reveal">
+            <img src="images/artworks-lzzAwOwLmzpbVgWN-aGHAsA-t500x500.jpg" alt="Release artwork 4" width="500" height="500" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="player reveal">
+          <label for="track-1">Now playing</label>
+          <audio id="track-1" controls loop preload="metadata">
+            <source src="sound/42_KLICKAUD.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </section>
+
+      <aside class="section callout reveal">
+        <h2>Music production</h2>
+        <p>I started producing music for fun but it has slowly turned into something I can pursue career-wise. I specialise in Hip-Hop, EDM and atmospheric music. I also venture into sound design for video production.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Liam Riley. All Rights Reserved.</p>
+    </div>
+  </footer>
+<script>
+// Mobile nav toggle + scroll reveal. No dependencies.
+(function () {
+  // Only hide .reveal content once this script is actually running,
+  // so the page stays visible if the script fails to load.
+  document.documentElement.classList.add("js");
+
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "Menu";
+        toggle.focus();
+      }
+    });
+  }
+
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("is-visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  items.forEach(function (el) { observer.observe(el); });
+})();
+</script>
+</body>
+
+</html>
